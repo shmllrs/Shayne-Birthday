@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+@theme {
+  /* Premium Pink Aviation Theme Palette */
+  --color-sky-blue: #FFE5EC;      /* Light baby pink instead of blue */
+  --color-navy-blue: #8C4D5C;     /* Deep cozy rose uniform color instead of navy */
+  --color-cream: #FFFDF9;         /* Fluffy cloud cream */
+  --color-gold: #D4AF37;          /* Uniform wing pin gold */
+  --color-blush-pink: #F8C8DC;    /* Soft blush pink */
+  --color-rose-pink: #D46A83;     /* Warm berry rose pink */
+  --color-lavender: #F0E6EF;      /* Twilight lavender pink */
+  --color-peach: #FFE5D9;
+  
+  /* Fonts */
+  --font-dancing: "Dancing Script", cursive;
+  --font-greatvibes: "Great Vibes", cursive;
+  --font-pacifico: "Pacifico", cursive;
+  --font-poppins: "Poppins", sans-serif;
+  --font-nunito: "Nunito", sans-serif;
+  --font-quicksand: "Quicksand", sans-serif;
+}
+
+/* Custom Cursor Reset - Only apply where fine-pointer mouse is present */
+@media (pointer: fine) {
+  html, body, button, a, input, textarea, select, [role="button"] {
+    cursor: none !important;
+  }
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background-color: #FFFDF9; /* Cloud cream */
+  color: #3F4756; /* Deep slate grey for cozy legibility */
+  font-family: "Quicksand", "Nunito", sans-serif;
+  overflow-x: hidden;
+}
+
+/* Glassmorphism Utilities */
+.glass-card {
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 8px 32px 0 rgba(29, 53, 87, 0.08);
+}
+
+.glass-card-darker {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 10px 40px 0 rgba(29, 53, 87, 0.12);
+}
+
+/* Scrapbook Shadows & Borders */
+.scrapbook-border {
+  border: 8px solid white;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06), 
+              inset 0 0 10px rgba(0, 0, 0, 0.02);
+}
+
+.scrapbook-polaroid {
+  background: white;
+  padding: 12px 12px 28px 12px;
+  box-shadow: 0 8px 24px rgba(135, 206, 235, 0.25), 
+              0 2px 4px rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(135, 206, 235, 0.15);
+}
+
+/* Custom Keyframe Animations */
+@keyframes float {
+  0% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(1deg);
+  }
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes cruise {
+  0% {
+    transform: translateX(-10vw) translateY(0px) rotate(2deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.6;
+  }
+  90% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateX(110vw) translateY(-20px) rotate(2deg);
+    opacity: 0;
+  }
+}
+
+.animate-cruise {
+  animation: cruise 24s linear infinite;
+}
+
+.animate-cruise-delayed {
+  animation: cruise 28s linear infinite;
+  animation-delay: 10s;
+}
+
+/* Glowing effects */
+.glow-gold {
+  filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.7));
+}
+
+.glow-sky {
+  filter: drop-shadow(0 0 10px rgba(212, 106, 131, 0.65));
+}
+
+.glow-pink {
+  filter: drop-shadow(0 0 10px rgba(212, 106, 131, 0.65));
+}
+
+/* Scrollbar customization */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FFFDF9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #B9D9EB;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8ECAE6;
+}
+
+/* Base custom font utils */
+.font-handwritten {
+  font-family: "Dancing Script", "Pacifico", cursive;
+}
+
+.font-heading-elegant {
+  font-family: "Great Vibes", "Dancing Script", cursive;
+}
