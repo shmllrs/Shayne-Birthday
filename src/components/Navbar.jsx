@@ -14,7 +14,7 @@ export default function Navbar({ isUnlocked }) {
     <nav className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-xl px-4 py-2.5 rounded-full glass-card border border-white/40 flex justify-center items-center shadow-md">
       <div className="flex space-x-1 sm:space-x-2">
         {links.map((link) => {
-          const isLinkLocked = link.to !== '/';
+          const isLinkLocked = !isUnlocked && link.to !== '/';
 
           return (
             <NavLink

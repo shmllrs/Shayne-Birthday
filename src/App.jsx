@@ -79,7 +79,9 @@ function AnimatedRoutes({ isUnlocked, setIsUnlocked, targetDate }) {
 function App() {
   const targetDate = '2026-07-08T00:00:00';
 
-  const [isUnlocked, setIsUnlocked] = useState(true);
+  const [isUnlocked, setIsUnlocked] = useState(() => {
+    return +new Date() >= +new Date(targetDate);
+  });
 
   return (
     <Router>
